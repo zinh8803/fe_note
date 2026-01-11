@@ -1,0 +1,18 @@
+import instance from "../lib/axios";
+export const authService = {
+  signUp: async (username: string, email: string, password: string) => {
+    const response = await instance.post("/users/register", {
+      username,
+      email,
+      password,
+    });
+    return response.data;
+  },
+  login: async (email: string, password: string) => {
+    const response = await instance.post("/users/login", {
+      email,
+      password,
+    });
+    return response.data;
+  },
+};
