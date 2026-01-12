@@ -42,9 +42,9 @@ export function LoginForm({
     resolver: zodResolver(signInFormSchema),
   });
 
-  const onsubmit = (data: SignInFormData) => {
+  const onsubmit = async (data: SignInFormData) => {
     console.log(data);
-    useAuthStore.getState().login(data.email, data.password);
+    await useAuthStore.getState().login(data.email, data.password);
     navigate("/");
   };
 

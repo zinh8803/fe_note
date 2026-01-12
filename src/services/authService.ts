@@ -15,4 +15,11 @@ export const authService = {
     });
     return response.data;
   },
+
+  profile: async () => {
+    const response = await instance.get("/users/me", {
+      withCredentials: true,
+    });
+    return response.data.data;
+  },
 };

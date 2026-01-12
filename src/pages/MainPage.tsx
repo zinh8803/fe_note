@@ -1,15 +1,58 @@
 import React from "react";
-
+import { AppSidebar } from "@/components/app-sidebar";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import { Separator } from "@/components/ui/separator";
+import {
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar";
 export default function MainPage() {
   return (
     <>
-      <div className="flex min-h-svh flex-col items-center justify-center p-6 md:p-10">
-        <h1 className="text-3xl font-bold mb-4">Welcome to the Main Page</h1>
-        <p className="text-lg text-center">
-          This is the main landing page of the application. Use the navigation
-          to sign in or register.
-        </p>
-      </div>
+      <SidebarProvider
+        style={
+          {
+            "--sidebar-width": "350px",
+          } as React.CSSProperties
+        }>
+        <AppSidebar />
+        <SidebarInset>
+          <header className="bg-background sticky top-0 flex shrink-0 items-center gap-2 border-b p-4">
+            <SidebarTrigger className="-ml-1" />
+            <Separator
+              orientation="vertical"
+              className="mr-2 data-[orientation=vertical]:h-4"
+            />
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem className="hidden md:block">
+                  <BreadcrumbLink href="#">All Inboxes</BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator className="hidden md:block" />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>Inbox</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          </header>
+          <div className="flex flex-1 flex-col gap-4 p-4">
+            {Array.from({ length: 24 }).map((_, index) => (
+              <div
+                key={index}
+                className="bg-muted/50 aspect-video h-12 w-full rounded-lg"
+              />
+            ))}
+          </div>
+        </SidebarInset>
+      </SidebarProvider>
     </>
   );
 }
