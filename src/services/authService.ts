@@ -22,4 +22,14 @@ export const authService = {
     });
     return response.data.data;
   },
+  logout: async () => {
+    const response = await instance.post(
+      "/users/logout",
+      {},
+      {
+        withCredentials: true,
+      }
+    );
+    return response.data;
+  },                        
 };

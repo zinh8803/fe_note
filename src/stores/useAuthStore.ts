@@ -53,6 +53,19 @@ export const useAuthStore = create<AuthState>()(
           set({ loading: false });
         }
       },
+      logout: async () => {
+        try {
+          set({ loading: true });
+          await authService.logout();
+          set({ user: null, refreshToken: null });
+          toast.success("Logged out successfully!");
+        } catch (error) {
+          console.log(error);
+          toast.error("Failed to logout. Please try again.");
+        } finally {
+          set({ loading: false });
+        }
+      },
     }),
     {
       name: "auth-storage", // tên key trong localStorage
