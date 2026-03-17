@@ -12,3 +12,12 @@ export interface AuthState {
 
   logout: () => Promise<void>;
 }
+
+export interface NoteState {
+  loading: boolean;
+  getAllNotes: () => Promise<void>;
+  createNote: (title: string, content: string) => Promise<void>;
+  updateNote: (id: string, title: string, content: string) => Promise<void>;
+  deleteNote: (id: string) => Promise<void>;
+  getNoteByToken: () => Promise<void>;
+}
